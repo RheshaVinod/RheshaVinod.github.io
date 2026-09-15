@@ -1,4 +1,13 @@
 import { useState, useEffect, useRef } from "react";
+import distributedSysImg from "./assets/distributedSys.avif";
+import srLogo from "./assets/SRlogo.jpeg";
+import uscLogo from "./assets/USClogo.jpeg";
+import btLogo from "./assets/BTgrpLogo.png";
+import boschLogo from "./assets/BoschLogo.png";
+import rocketAnomalyImg from "./assets/rocket-telemetry-anomaly-detection.jpg";
+import crossModalImg from "./assets/explain.jpg";
+import deepfakeImg from "./assets/deepfake.jpeg";
+import llmsImg from "./assets/llms.jpg";
 
 const data = {
   name: "Rhesha Vinod",
@@ -10,7 +19,7 @@ const data = {
   linkedin: "linkedin.com/in/rheshavinod/",
   github: "github.com/RheshaVinod/",
   about:
-    "MSCS student at USC (class of 2027) focused on ML systems and distributed backend engineering. Currently building an MCP server at SprintRay that lets LLM-based agents interact with the platform. Previously led a monolith-to-microservices migration across 10+ services at BT Group and built a patent-pending GenAI mobile app at Bosch. Open to SWE, ML Engineering, and Applied AI roles (full-time 2027).",
+    "MSCS student at USC (class of 2027) focused on ML systems and distributed backend engineering. Currently building an MCP server at SprintRay that lets LLM-based agents interact with the platform. Previously led a monolith-to-microservices migration across 10+ services at BT Group and built a patent-pending GenAI mobile app at Bosch. Open to SWE, ML Engineering, and Applied AI roles, full-time 2027.",
   stats: [
     { value: 10, suffix: "+", label: "Microservices delivered" },
     { value: 2, suffix: "+", label: "Years of experience" },
@@ -33,6 +42,7 @@ const data = {
     {
       role: "Software Engineer Intern",
       company: "SprintRay Inc.",
+      logo: srLogo,
       period: "Jun 2026 – Present",
       bullets: [
         "Designing and building a Model Context Protocol (MCP) server in TypeScript that exposes SprintRay's platform capabilities as standardized tools, enabling any LLM-based agent to interact with the product.",
@@ -40,46 +50,46 @@ const data = {
       ],
     },
     {
-      role: "Software Engineer (Part-time)",
-      company: "USC Information Technology Services",
-      period: "Apr 2026 – Jun 2026",
+      role: "Software Engineer / Developer (Part-time)",
+      company: "USC",
+      logo: uscLogo,
+      period: "Feb 2026 – Jun 2026",
       bullets: [
         "Designed and built a real-time computer vision service (YOLOv8, OpenCV, Python) with a REST inference API to detect and verify classroom equipment across campus infrastructure, deployed for automated monitoring at scale.",
         "Improved site performance and reliability through frontend/backend fixes and performance optimization.",
-      ],
-    },
-    {
-      role: "Developer",
-      company: "USC Annenberg Media",
-      period: "Feb 2026 – Apr 2026",
-      bullets: [
         "Delivered features and resolved bugs and JIRA tickets for the Annenberg News platform using React and ArcXP within a Scrum-based Agile team.",
         "Leveraged Google Analytics and ML tools to support data-driven improvements.",
       ],
     },
     {
-      role: "Software Engineer",
       company: "BT Group (Openreach)",
-      period: "Jul 2024 – Jul 2025",
-      bullets: [
-        "Led the migration of a monolithic orchestration system (SOGEA) to a microservices architecture in Java and Spring Boot, delivering 10+ independently deployable services and improving scalability and deployment reliability.",
-        "Owned a production microservice end-to-end and contributed to 10+ others; optimized inter-service messaging with IBM MQ and RabbitMQ to reduce message latency and increase system throughput.",
-        "Drove a company-wide Java 11 upgrade, using OpenRewrite to automate 60%+ of complex code transformations across the codebase.",
-        "Led a team at the AWS Q Developer hackathon, building workflow automations that improved process efficiency by 25%.",
-      ],
-    },
-    {
-      role: "Associate Engineer Intern",
-      company: "BT Group (Openreach)",
-      period: "Jan 2024 – Jul 2024",
-      bullets: [
-        "Automated workflow management using Camunda 7, improving deployment reliability by 30%.",
-        "Delivered technical presentation on Spring Boot + Camunda BPM integration; improved process visibility by 40%.",
+      logo: btLogo,
+      period: "Jan 2024 – Jul 2025",
+      positions: [
+        {
+          role: "Software Engineer",
+          period: "Jul 2024 – Jul 2025",
+          bullets: [
+            "Led the migration of a monolithic orchestration system (SOGEA) to a microservices architecture in Java and Spring Boot, delivering 10+ independently deployable services and improving scalability and deployment reliability.",
+            "Owned a production microservice end-to-end and contributed to 10+ others; optimized inter-service messaging with IBM MQ and RabbitMQ to reduce message latency and increase system throughput.",
+            "Drove a company-wide Java 11 upgrade, using OpenRewrite to automate 60%+ of complex code transformations across the codebase.",
+            "Led a team at the AWS Q Developer hackathon, building workflow automations that improved process efficiency by 25%.",
+          ],
+        },
+        {
+          role: "Associate Engineer Intern",
+          period: "Jan 2024 – Jul 2024",
+          bullets: [
+            "Automated workflow management using Camunda 7, improving deployment reliability by 30%.",
+            "Delivered technical presentation on Spring Boot + Camunda BPM integration; improved process visibility by 40%.",
+          ],
+        },
       ],
     },
     {
       role: "Software Engineering Intern",
       company: "Bosch Global Software Technologies",
+      logo: boschLogo,
       period: "Jun 2023 – Jul 2023",
       bullets: [
         "Co-developed a cross-platform mobile application ('GPT Manual') in React Native integrating a Generative AI backend, achieving 90% prediction accuracy in real time.",
@@ -94,6 +104,7 @@ const data = {
       tags: ["Java", "Consistent Hashing", "Replication", "Fault Tolerance"],
       desc: "Redis-inspired distributed key-value store in Java with TCP GET/SET/DELETE, concurrent client handling, write-ahead logging, leader–follower replication and consistent hashing. Benchmarked at ~43k GET ops/sec and ~6k SET ops/sec.",
       link: "https://github.com/RheshaVinod/distributed-key-value-storage-system",
+      image: distributedSysImg,
     },
     {
       title: "Rocket Engine Anomaly Detection",
@@ -101,6 +112,7 @@ const data = {
       tags: ["LSTM", "FastAPI", "Docker"],
       desc: "Production-grade anomaly detection on NASA CMAPSS jet engine telemetry using an LSTM model. F1-score 0.93 — an 87% improvement over classical baselines — shipped as a Dockerised FastAPI service with a real-time mission control dashboard.",
       link: "https://rheshavinod.github.io/rocket-mission-control/",
+      image: rocketAnomalyImg,
     },
     {
       title: "Cross-Modal Attribution for Medical VLMs",
@@ -108,6 +120,7 @@ const data = {
       tags: ["PyTorch", "CLIP", "ViT"],
       desc: "Explainability methods for CLIP-based ViT models, analyzing cross-attention and multimodal embeddings on medical image–text datasets.",
       link: null,
+      image: crossModalImg,
     },
     {
       title: "Surgical Knowledge Swapping in LLMs",
@@ -115,6 +128,7 @@ const data = {
       tags: ["Qwen", "ROME", "MEMIT", "LoRA"],
       desc: "Targeted knowledge editing pipelines for LLMs, improving factual update precision while minimizing unintended model interference.",
       link: "https://github.com/aryanavi6802/CSCI-544-Surgical-Knowledge-Swapping",
+      image: llmsImg,
     },
     {
       title: "Multimodal Deepfake Detection",
@@ -122,6 +136,7 @@ const data = {
       tags: ["ResNet", "CNN/LSTM", "SyncNet"],
       desc: "Multimodal deepfake detector combining visual and audio streams, achieving 99.35% accuracy (ROC-AUC 0.99996) on the FakeAVCeleb dataset.",
       link: "https://github.com/JeevikaK/Deepfake-Detection",
+      image: deepfakeImg,
     },
   ],
   skills: [
@@ -206,7 +221,7 @@ const monoFont = "'Fragment Mono', ui-monospace, monospace";
 
 const label = (color = faint) => ({
   fontFamily: monoFont,
-  fontSize: "13px",
+  fontSize: "14px",
   letterSpacing: "0.02em",
   color,
   lineHeight: 1.6,
@@ -224,9 +239,9 @@ const headline = {
 const sectionTitle = {
   fontFamily: display,
   fontWeight: 600,
-  fontSize: "clamp(26px, 3.4vw, 44px)",
+  fontSize: "clamp(30px, 4vw, 52px)",
   letterSpacing: "-0.03em",
-  lineHeight: 1.12,
+  lineHeight: 1.1,
   margin: 0,
   color: ink,
 };
@@ -234,7 +249,7 @@ const sectionTitle = {
 const body = {
   fontFamily: display,
   fontWeight: 400,
-  fontSize: "17px",
+  fontSize: "18px",
   lineHeight: 1.65,
   color: muted,
   letterSpacing: "-0.01em",
@@ -243,7 +258,7 @@ const body = {
 const pill = {
   fontFamily: display,
   fontWeight: 500,
-  fontSize: "15px",
+  fontSize: "16.5px",
   letterSpacing: "-0.01em",
   borderRadius: "100px",
   padding: "13px 22px",
@@ -326,7 +341,7 @@ function Tag({ children, tone }) {
   return (
     <span style={{
       fontFamily: monoFont,
-      fontSize: "12px",
+      fontSize: "13px",
       letterSpacing: "0.01em",
       color: onPastel,
       background: tone,
@@ -378,23 +393,6 @@ function Nav({ active, go }) {
   );
 }
 
-function RotatingBadge() {
-  const text = "AVAILABLE FOR SWE / ML ROLES / FULL-TIME 2027 / ";
-  return (
-    <div className="badge">
-      <svg viewBox="0 0 200 200" width="100%" height="100%" className="badge-spin" aria-hidden>
-        <defs>
-          <path id="ring" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" />
-        </defs>
-        <text fontFamily={monoFont} fontSize="12.5" letterSpacing="3.1" fill={muted}>
-          <textPath href="#ring" startOffset="0">{text}{text}</textPath>
-        </text>
-      </svg>
-      <span className="badge-core" aria-hidden>↓</span>
-    </div>
-  );
-}
-
 function Hero({ go }) {
   const [mounted, setMounted] = useState(false);
 
@@ -419,13 +417,13 @@ function Hero({ go }) {
       </div>
 
       <div className="hero-foot">
-        <div style={rise(0.24)}>
-          <p style={{ ...body, maxWidth: "480px", margin: "0 0 28px" }}>{data.about}</p>
-          <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
+        <div style={{ ...rise(0.24), display: "flex", flexDirection: "column", alignItems: "center" }}>
+          <p style={{ ...body, fontSize: "21px", maxWidth: "700px", margin: "0 0 28px", textAlign: "center" }}>{data.about}</p>
+          <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", justifyContent: "center" }}>
             <a href={`mailto:${data.email}`} style={pillDark}
               onMouseEnter={e => { e.currentTarget.style.background = hoverInk; }}
               onMouseLeave={e => { e.currentTarget.style.background = ink; }}>
-              contact me <span aria-hidden>↗</span>
+              contact me
             </a>
             <button onClick={() => go("projects")} style={pillGhost}
               onMouseEnter={e => { e.currentTarget.style.background = surface; }}
@@ -433,9 +431,6 @@ function Hero({ go }) {
               see my work
             </button>
           </div>
-        </div>
-        <div style={{ ...rise(0.36), display: "flex", justifyContent: "flex-end" }}>
-          <RotatingBadge />
         </div>
       </div>
     </header>
@@ -512,6 +507,8 @@ function ProjectCard({ project, index }) {
   const [hover, setHover] = useState(false);
   const tone = pastels[index % pastels.length];
   const clickable = Boolean(project.link);
+  const hasImage = Boolean(project.image);
+  const fg = hasImage ? paper : onPastel;
 
   return (
     <article
@@ -537,8 +534,8 @@ function ProjectCard({ project, index }) {
     >
       <div style={{
         borderRadius: "16px",
-        background: tone,
-        minHeight: "180px",
+        background: hasImage ? `${tone} url(${project.image}) center / cover no-repeat` : tone,
+        minHeight: hasImage ? "320px" : "180px",
         padding: "24px",
         display: "flex",
         flexDirection: "column",
@@ -546,10 +543,16 @@ function ProjectCard({ project, index }) {
         overflow: "hidden",
         position: "relative",
       }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
-          <span style={{ ...label(onPastel), opacity: 0.55 }}>{String(index + 1).padStart(2, "0")}</span>
+        {hasImage && (
+          <div aria-hidden style={{
+            position: "absolute", inset: 0,
+            background: "linear-gradient(180deg, rgba(10,10,12,0.05) 0%, rgba(10,10,12,0.55) 100%)",
+          }} />
+        )}
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", position: "relative" }}>
+          <span style={{ ...label(fg), opacity: 0.55 }}>{String(index + 1).padStart(2, "0")}</span>
           <span aria-hidden style={{
-            fontFamily: display, fontSize: "20px", color: onPastel,
+            fontFamily: display, fontSize: "20px", color: fg,
             transform: hover ? "translate(3px,-3px)" : "none",
             transition: "transform 0.35s ease",
             opacity: clickable ? 1 : 0.25,
@@ -557,21 +560,21 @@ function ProjectCard({ project, index }) {
         </div>
         <div style={{
           fontFamily: display, fontWeight: 700,
-          fontSize: "clamp(22px, 2.6vw, 30px)", letterSpacing: "-0.03em",
-          lineHeight: 1.08, color: onPastel,
+          fontSize: "clamp(30px, 3.4vw, 40px)", letterSpacing: "-0.03em",
+          lineHeight: 1.05, color: fg, position: "relative",
         }}>
           {project.title}
         </div>
       </div>
 
-      <div style={{ padding: "22px 14px 14px", display: "flex", flexDirection: "column", flex: 1 }}>
-        <span style={{ ...label(faint), marginBottom: "10px" }}>{project.kind}</span>
-        <p style={{ ...body, fontSize: "15px", margin: "0 0 20px", flex: 1 }}>{project.desc}</p>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "7px" }}>
+      <div style={{ padding: "24px 16px 16px", display: "flex", flexDirection: "column", flex: 1 }}>
+        <span style={{ ...label(faint), marginBottom: "12px" }}>{project.kind}</span>
+        <p style={{ ...body, fontSize: "18px", margin: "0 0 22px", flex: 1 }}>{project.desc}</p>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
           {project.tags.map(t => (
             <span key={t} style={{
-              fontFamily: monoFont, fontSize: "11.5px", color: muted,
-              background: sunken, borderRadius: "100px", padding: "6px 12px",
+              fontFamily: monoFont, fontSize: "13.5px", color: muted,
+              background: sunken, borderRadius: "100px", padding: "7px 13px",
               boxShadow: `inset 0 0 0 1px ${line}`, whiteSpace: "nowrap",
             }}>{t}</span>
           ))}
@@ -591,48 +594,73 @@ function Experience() {
             <div className="row">
               <span style={label(faint)}>{String(i + 1).padStart(2, "0")}</span>
               <div>
-                <h3 style={{
-                  fontFamily: display, fontWeight: 600,
-                  fontSize: "clamp(21px, 2.6vw, 30px)", letterSpacing: "-0.03em",
-                  lineHeight: 1.15, margin: "0 0 6px", color: ink,
-                }}>{e.company}</h3>
-                <div style={{ ...label(muted), marginBottom: "16px" }}>{e.role}</div>
-                <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "9px", maxWidth: "760px" }}>
-                  {e.bullets.map((b, j) => (
-                    <li key={j} style={{ display: "flex", gap: "12px", alignItems: "flex-start" }}>
-                      <span aria-hidden style={{ color: lineStrong, lineHeight: 1.65, flexShrink: 0 }}>—</span>
-                      <span style={{ ...body, fontSize: "15px" }}>{b}</span>
-                    </li>
-                  ))}
-                </ul>
+                <div style={{ display: "flex", alignItems: "center", gap: "14px", marginBottom: "6px" }}>
+                  {e.logo && (
+                    <img src={e.logo} alt="" style={{
+                      width: "40px", height: "40px", borderRadius: "10px",
+                      objectFit: "contain", background: surface,
+                      boxShadow: `inset 0 0 0 1px ${line}`, padding: "6px", flexShrink: 0,
+                    }} />
+                  )}
+                  <h3 style={{
+                    fontFamily: display, fontWeight: 600,
+                    fontSize: "clamp(24px, 3vw, 34px)", letterSpacing: "-0.03em",
+                    lineHeight: 1.15, margin: 0, color: ink,
+                  }}>{e.company}</h3>
+                </div>
+                {e.positions ? (
+                  <div style={{ display: "flex", flexDirection: "column", gap: "20px", marginTop: "16px" }}>
+                    {e.positions.map((p, k) => (
+                      <div key={k}>
+                        <div style={{ display: "flex", justifyContent: "space-between", gap: "12px", flexWrap: "wrap", marginBottom: "10px" }}>
+                          <span style={{ fontFamily: display, fontWeight: 600, fontSize: "16px", letterSpacing: "-0.02em", color: ink }}>{p.role}</span>
+                          <span style={label(faint)}>{p.period}</span>
+                        </div>
+                        <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "9px", maxWidth: "760px" }}>
+                          {p.bullets.map((b, j) => (
+                            <li key={j} style={{ display: "flex", gap: "12px", alignItems: "flex-start" }}>
+                              <span aria-hidden style={{ color: lineStrong, lineHeight: 1.65, flexShrink: 0 }}>—</span>
+                              <span style={{ ...body, fontSize: "16.5px" }}>{b}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <>
+                    <div style={{ ...label(muted), marginBottom: "16px" }}>{e.role}</div>
+                    <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "9px", maxWidth: "760px" }}>
+                      {e.bullets.map((b, j) => (
+                        <li key={j} style={{ display: "flex", gap: "12px", alignItems: "flex-start" }}>
+                          <span aria-hidden style={{ color: lineStrong, lineHeight: 1.65, flexShrink: 0 }}>—</span>
+                          <span style={{ ...body, fontSize: "16.5px" }}>{b}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
               </div>
               <span className="row-meta" style={label(faint)}>{e.period}</span>
             </div>
           </Reveal>
         ))}
-        <Reveal>
-          <div className="row">
-            <span style={label(faint)}>{String(data.experience.length + 1).padStart(2, "0")}</span>
-            <div>
-              <h3 style={{
-                fontFamily: display, fontWeight: 600,
-                fontSize: "clamp(21px, 2.6vw, 30px)", letterSpacing: "-0.03em",
-                lineHeight: 1.15, margin: "0 0 16px", color: ink,
-              }}>Education</h3>
-              <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-                {data.education.map(ed => (
-                  <div key={ed.school} style={{ display: "flex", gap: "14px", flexWrap: "wrap", alignItems: "baseline" }}>
-                    <span style={{ fontFamily: display, fontWeight: 600, fontSize: "16px", letterSpacing: "-0.02em", color: ink }}>{ed.school}</span>
-                    <span style={{ ...body, fontSize: "15px" }}>{ed.degree}</span>
-                    <span style={label(faint)}>{ed.period}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <span className="row-meta" />
-          </div>
-        </Reveal>
       </div>
+
+      <Reveal>
+        <div style={{ marginTop: "56px", paddingTop: "40px", borderTop: `1px solid ${line}` }}>
+          <Eyebrow>education</Eyebrow>
+          <div style={{ display: "flex", flexDirection: "column", gap: "12px", marginTop: "18px" }}>
+            {data.education.map(ed => (
+              <div key={ed.school} style={{ display: "flex", gap: "14px", flexWrap: "wrap", alignItems: "baseline" }}>
+                <span style={{ fontFamily: display, fontWeight: 600, fontSize: "17px", letterSpacing: "-0.02em", color: ink }}>{ed.school}</span>
+                <span style={{ ...body, fontSize: "16.5px" }}>{ed.degree}</span>
+                <span style={label(faint)}>{ed.period}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Reveal>
     </section>
   );
 }
@@ -649,10 +677,10 @@ function Skills() {
               <div>
                 <h3 style={{
                   fontFamily: display, fontWeight: 600,
-                  fontSize: "clamp(21px, 2.6vw, 30px)", letterSpacing: "-0.03em",
+                  fontSize: "clamp(24px, 3vw, 34px)", letterSpacing: "-0.03em",
                   lineHeight: 1.15, margin: "0 0 10px", color: ink,
                 }}>{s.title}</h3>
-                <p style={{ ...body, fontSize: "15px", margin: "0 0 18px", maxWidth: "620px" }}>{s.desc}</p>
+                <p style={{ ...body, fontSize: "16.5px", margin: "0 0 18px", maxWidth: "620px" }}>{s.desc}</p>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
                   {s.tags.map((t, j) => <Tag key={t} tone={pastels[(i + j) % pastels.length]}>{t}</Tag>)}
                 </div>
@@ -684,8 +712,8 @@ function Accordion({ items }) {
               <span style={label(faint)}>{String(i + 1).padStart(2, "0")}</span>
               <span style={{
                 flex: 1, fontFamily: display, fontWeight: 600,
-                fontSize: "clamp(16px, 1.9vw, 21px)", letterSpacing: "-0.02em",
-                lineHeight: 1.35, color: ink,
+                fontSize: "clamp(18px, 2.2vw, 24px)", letterSpacing: "-0.02em",
+                lineHeight: 1.3, color: ink,
               }}>{item.head}</span>
               <span aria-hidden style={{
                 fontFamily: display, fontSize: "22px", color: muted, flexShrink: 0,
@@ -699,7 +727,7 @@ function Accordion({ items }) {
               transition: "grid-template-rows 0.4s cubic-bezier(0.22,1,0.36,1)",
             }}>
               <div style={{ overflow: "hidden" }}>
-                <div style={{ ...body, fontSize: "15px", padding: "0 42px 26px 42px", maxWidth: "760px" }}>
+                <div style={{ ...body, fontSize: "16.5px", padding: "0 42px 26px 42px", maxWidth: "760px" }}>
                   {item.body}
                 </div>
               </div>
@@ -725,8 +753,8 @@ function Research() {
                 <div>
                   <h3 style={{
                     fontFamily: display, fontWeight: 600,
-                    fontSize: "clamp(18px, 2.2vw, 26px)", letterSpacing: "-0.03em",
-                    lineHeight: 1.25, margin: "0 0 10px", color: ink,
+                    fontSize: "clamp(21px, 2.6vw, 30px)", letterSpacing: "-0.03em",
+                    lineHeight: 1.2, margin: "0 0 10px", color: ink,
                   }}>{p.title}</h3>
                   <span style={label(muted)}>{p.venue} ↗</span>
                 </div>
@@ -792,7 +820,7 @@ function Footer({ go }) {
         </div>
         <div>
           <div style={{ ...label(faint), marginBottom: "14px" }}>status</div>
-          <p style={{ ...body, fontSize: "15px", margin: 0, maxWidth: "300px" }}>
+          <p style={{ ...body, fontSize: "16.5px", margin: 0, maxWidth: "300px" }}>
             Based in {data.location}. Open to SWE, ML Engineering and Applied AI roles — full-time 2027.
           </p>
         </div>
@@ -835,7 +863,7 @@ const globalStyles = `
   ::-webkit-scrollbar-thumb { background: rgba(10,10,12,0.22); border-radius: 100px; }
   ::-webkit-scrollbar-thumb:hover { background: rgba(10,10,12,0.38); }
 
-  .shell { max-width: 1240px; margin: 0 auto; padding: 0 28px; position: relative; z-index: 1; }
+  .shell { max-width: 1480px; margin: 0 auto; padding: 0 40px; position: relative; z-index: 1; }
 
   /* ——— aura: blurred mesh + grid + plus marks + grain, fading into the page ——— */
   .aura {
@@ -939,20 +967,9 @@ const globalStyles = `
   }
 
   .hero-foot {
-    display: grid; grid-template-columns: 1fr auto; gap: 40px;
-    align-items: end; padding: 64px 0 0;
+    display: flex; flex-direction: column; align-items: center; gap: 40px;
+    padding: 64px 0 0;
   }
-
-  .badge { position: relative; width: 178px; height: 178px; flex-shrink: 0; }
-  .badge-spin { animation: spin 22s linear infinite; }
-  .badge-core {
-    position: absolute; inset: 0; margin: auto;
-    width: 74px; height: 74px; border-radius: 100px;
-    background: ${ink}; color: ${paper};
-    display: flex; align-items: center; justify-content: center;
-    font-family: ${display}; font-size: 22px;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
 
   /* stats */
   .stats {
@@ -1035,8 +1052,7 @@ const globalStyles = `
     .hero { padding: 168px 0 20px; }
     .hero-stage { min-height: calc(100vh - 210px); }
     .hero-eyebrow { font-size: 12px; letter-spacing: 0.6px; }
-    .hero-foot { grid-template-columns: 1fr; align-items: start; gap: 44px; }
-    .hero-foot > div:last-child { justify-content: flex-start !important; }
+    .hero-foot { gap: 32px; }
     .row { grid-template-columns: 40px 1fr; }
     .row-meta { grid-column: 2; justify-self: start; text-align: left; margin-top: 4px; }
     .section { padding: 76px 0; }
@@ -1103,8 +1119,8 @@ export default function Portfolio() {
       </div>
       <Ticker />
       <div className="shell">
-        <Work />
         <Experience />
+        <Work />
         <Skills />
         <Research />
         <Footer go={go} />
