@@ -8,22 +8,23 @@ import rocketAnomalyImg from "./assets/rocket-telemetry-anomaly-detection.jpg";
 import crossModalImg from "./assets/explain.jpg";
 import deepfakeImg from "./assets/deepfake.jpeg";
 import llmsImg from "./assets/llms.jpg";
+import lectureLensImg from "./assets/lecturelens.jpg";
 
 const data = {
   name: "Rhesha Vinod",
   role: "Software Engineer",
-  tagline: "SDE Intern @ SprintRay | MSCS @ USC | Backend Systems · Agentic AI · Multimodal",
+  tagline: "Ex-SDE Intern @ SprintRay | MSCS @ USC | Backend Systems · Agentic AI · Multimodal",
   location: "Los Angeles, CA",
   email: "rvinod@usc.edu",
   phone: "(213) 723-9993",
   linkedin: "linkedin.com/in/rheshavinod/",
   github: "github.com/RheshaVinod/",
   about:
-    "MSCS student at USC (class of 2027) focused on ML systems and distributed backend engineering. Currently building an MCP server at SprintRay that lets LLM-based agents interact with the platform. Previously led a monolith-to-microservices migration across 10+ services at BT Group and built a patent-pending GenAI mobile app at Bosch. Open to SWE, ML Engineering, and Applied AI roles, full-time 2027.",
+    "MSCS student at USC (class of 2027) focused on ML systems and distributed backend engineering. Most recently at SprintRay, built an embeddable client-portal SDK, an MCP server for LLM agents, and a 500+ orders/day logistics app. Previously led a monolith-to-microservices migration across 10+ services at BT Group and built a patent-pending GenAI mobile app at Bosch. Open to SWE, ML Engineering, and Applied AI roles, full-time 2027.",
   stats: [
     { value: 10, suffix: "+", label: "Microservices delivered" },
     { value: 2, suffix: "+", label: "Years of experience" },
-    { value: 5, suffix: "", label: "Featured projects" },
+    { value: 6, suffix: "", label: "Featured projects" },
     { value: 5, suffix: "", label: "Awards & honors" },
   ],
   education: [
@@ -43,10 +44,11 @@ const data = {
       role: "Software Engineer Intern",
       company: "SprintRay Inc.",
       logo: srLogo,
-      period: "Jun 2026 – Present",
+      period: "Jun 2026 – Nov 2026",
       bullets: [
-        "Designing and building a Model Context Protocol (MCP) server in TypeScript that exposes SprintRay's platform capabilities as standardized tools, enabling any LLM-based agent to interact with the product.",
-        "Deployed on AWS with a focus on scalability, reliability, and secure tool access.",
+        "Designed and shipped the SDK and protocols powering an embeddable client-portal dashboard, enabling partners like Straumann to integrate core platform functionality directly into their own portals for use by their network of doctors.",
+        "Built an MCP server in TypeScript exposing SprintRay's platform as standardized tools for LLM-based agents.",
+        "Built and own an inventory and logistics app processing 500+ orders/day, integrating internal systems with UPS APIs across the full shipment lifecycle on AWS ECS.",
       ],
     },
     {
@@ -98,6 +100,14 @@ const data = {
     },
   ],
   projects: [
+    {
+      title: "LectureLens",
+      kind: "Accessibility · AI",
+      tags: ["FastAPI", "Multimodal AI", "Whisper", "SQLite"],
+      desc: "Accessibility-focused AI lecture companion that links what the professor says with what's on the board or slides. Live captions and translation in 10 languages, a synchronized timeline of slides and board captures, and voice or text Q&A with evidence timestamps.",
+      link: "https://github.com/RheshaVinod/LectureLens",
+      image: lectureLensImg,
+    },
     {
       title: "Distributed Key-Value Store",
       kind: "Distributed Systems",
